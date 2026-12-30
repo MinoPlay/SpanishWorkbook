@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Bolt
@@ -37,6 +38,7 @@ fun categoryIcon(iconName: String): ImageVector = when (iconName) {
     "laptop" -> Icons.Rounded.Laptop
     "groups" -> Icons.Rounded.Groups
     "bolt" -> Icons.Rounded.Bolt
+    "chat" -> Icons.AutoMirrored.Rounded.Chat
     else -> Icons.AutoMirrored.Rounded.MenuBook
 }
 

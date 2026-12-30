@@ -29,6 +29,11 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        speaker.refreshVoices()
+    }
+
     override fun onDestroy() {
         speaker.shutdown()
         super.onDestroy()

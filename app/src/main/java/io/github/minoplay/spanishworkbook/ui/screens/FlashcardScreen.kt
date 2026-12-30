@@ -307,10 +307,10 @@ fun FlashcardScreen(
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
-                                    if (currentWord.latAmNote != null) {
+                                    if (currentWord.mxNote != null) {
                                         Spacer(Modifier.height(6.dp))
                                         Text(
-                                            text = "LatAm note: ${currentWord.latAmNote}",
+                                            text = "Mexico note: ${currentWord.mxNote}",
                                             style = MaterialTheme.typography.labelMedium,
                                             color = MaterialTheme.colorScheme.primary,
                                         )

@@ -1,10 +1,10 @@
 # Spanish Workbook
 
-An offline-first Android app built with **Kotlin** and **Jetpack Compose** for practicing **Latin American Spanish** vocabulary by category—both **Spanish → English** and **English → Spanish**—with spoken Spanish pronunciation via Android `TextToSpeech`.
+An offline-first Android app built with **Kotlin** and **Jetpack Compose** for practicing **Mexican Spanish (`es-MX`)** vocabulary by category—both **Spanish → English** and **English → Spanish**—with spoken pronunciation via Android `TextToSpeech`.
 
 ## Features
 
-- **8 curated Latin American Spanish categories** (142 words & phrases with example sentences and phonetic hints):
+- **9 curated Mexican Spanish categories** (160 words & phrases with example sentences, phonetic hints, and Mexico usage notes):
   - Essentials & Greetings (`Saludos y esenciales`)
   - Food & Drinks (`Comida y bebida`)
   - Travel & Directions (`Viajes y direcciones`)
@@ -13,11 +13,12 @@ An offline-first Android app built with **Kotlin** and **Jetpack Compose** for p
   - Work & Tech (`Trabajo y tecnología`)
   - People & Family (`Personas y familia`)
   - Useful Verbs (`Verbos útiles`)
+  - Mexican Expressions (`Modismos mexicanos`)
 - **Bidirectional practice:** Toggle between **ES → EN**, **EN → ES**, or **Mixed (ES ↔ EN)** at any time.
 - **Two practice modes:**
-  - **Flashcards** with tap-to-reveal translations, example sentences, regional Latin American notes, and spaced re-queuing ("Again" vs "Got it").
+  - **Flashcards** with tap-to-reveal translations, example sentences, Mexico usage notes, and spaced re-queuing ("Again" vs "Got it").
   - **Multiple-Choice Quiz** with category-matched distractors and instant feedback.
-- **Spanish pronunciation audio:** Prefers Latin American voices (`es-MX` → `es-419` → `es-US` → `es-CO` → `es-AR`), with **normal** and **slow** playback, sentence audio, auto-play toggle, and a direct button to install Spanish TTS voice data if missing on the device.
+- **Mexican Spanish pronunciation audio:** Strictly prioritizes **`es-MX`** (even online over other offline locales), accurately displays the active voice locale (never mislabeling a fallback voice), offers **normal** and **slow** playback, sentence audio, auto-play toggle, and a direct button to install Mexican Spanish TTS voice data.
 - **Searchable category word lists:** Browse every word, listen to pronunciation, and manually toggle mastery.
 - **Local progress tracking:** Mastered words, total reviews, and daily streak persist on-device via `SharedPreferences`.
 

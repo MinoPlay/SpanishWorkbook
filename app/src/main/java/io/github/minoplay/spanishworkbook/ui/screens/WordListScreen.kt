@@ -201,9 +201,9 @@ fun WordListScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                        if (word.latAmNote != null) {
+                        if (word.mxNote != null) {
                             Text(
-                                text = "LatAm note: ${word.latAmNote}",
+                                text = "Mexico note: ${word.mxNote}",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = MaterialTheme.colorScheme.primary,
                             )

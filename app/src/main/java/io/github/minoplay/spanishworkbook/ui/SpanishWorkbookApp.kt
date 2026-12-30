@@ -64,6 +64,7 @@ fun SpanishWorkbookApp(
                 autoPlayAudio = autoPlayAudio,
                 ttsStatus = speaker.status,
                 activeLocaleLabel = speaker.activeLocaleLabel,
+                needsMexicanVoiceDownload = speaker.needsMexicanVoiceDownload,
                 onDirectionChange = {
                     direction = it
                     progressStore.setDirection(it)
@@ -76,7 +77,7 @@ fun SpanishWorkbookApp(
                     autoPlayAudio = it
                     progressStore.setAutoPlayAudio(it)
                 },
-                onTestAudio = { speaker.speak("¡Hola! Vamos a practicar español.", false) },
+                onTestAudio = { speaker.speak("¡Hola! ¿Qué tal? Vamos a practicar español de México.", false) },
                 onInstallVoices = { speaker.openInstallVoiceData() },
                 onStartPracticeAll = {
                     currentScreen = if (mode == PracticeMode.FLASHCARDS) {

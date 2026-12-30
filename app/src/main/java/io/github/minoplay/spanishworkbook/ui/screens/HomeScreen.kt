@@ -70,6 +70,7 @@ fun HomeScreen(
     autoPlayAudio: Boolean,
     ttsStatus: TtsStatus,
     activeLocaleLabel: String,
+    needsMexicanVoiceDownload: Boolean,
     onDirectionChange: (PracticeDirection) -> Unit,
     onModeChange: (PracticeMode) -> Unit,
     onAutoPlayChange: (Boolean) -> Unit,
@@ -120,7 +121,7 @@ fun HomeScreen(
                         color = MaterialTheme.colorScheme.onBackground,
                     )
                     Text(
-                        text = "Latin American Spanish · Audio Practice",
+                        text = "Mexican Spanish (es-MX) · Audio Practice",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -305,7 +306,9 @@ fun HomeScreen(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.weight(1f),
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(end = 10.dp),
                         ) {
                             IconButton(
                                 onClick = onTestAudio,
@@ -328,10 +331,15 @@ fun HomeScreen(
                                     style = MaterialTheme.typography.titleMedium,
                                 )
                                 Text(
-                                    text = if (ttsStatus == TtsStatus.READY) {
-                                        "Auto-play Spanish pronunciation"
-                                    } else {
-                                        "Tap below to install a Spanish TTS voice"
+                                    text = when {
+                                        ttsStatus == TtsStatus.INITIALIZING ->
+                                            "Checking installed voices…"
+                                        ttsStatus == TtsStatus.READY && !needsMexicanVoiceDownload ->
+                                            "Auto-play Mexican Spanish pronunciation"
+                                        ttsStatus == TtsStatus.READY ->
+                                            "Using fallback voice until es-MX is downloaded"
+                                        else ->
+                                            "Tap below to install Mexican Spanish (es-MX)"
                                     },
                                     style = MaterialTheme.typography.labelMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -345,13 +353,19 @@ fun HomeScreen(
                         )
                     }
 
-                    if (ttsStatus == TtsStatus.MISSING_SPANISH_VOICE) {
+                    if (ttsStatus == TtsStatus.MISSING_SPANISH_VOICE || needsMexicanVoiceDownload) {
                         OutlinedButton(
                             onClick = onInstallVoices,
                             modifier = Modifier.fillMaxWidth(),
                             shape = RoundedCornerShape(12.dp),
                         ) {
-                            Text("Install Spanish Voice Data")
+                            Text(
+                                if (ttsStatus == TtsStatus.MISSING_SPANISH_VOICE) {
+                                    "Install Mexican Spanish Voice Data"
+                                } else {
+                                    "Install Mexican Spanish (es-MX) Voice"
+                                },
+                            )
                         }
                     }
                 }

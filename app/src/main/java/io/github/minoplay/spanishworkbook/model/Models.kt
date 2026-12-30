@@ -29,5 +29,5 @@ data class VocabWord(
     val exampleEs: String,
     val exampleEn: String,
     val partOfSpeech: String,
-    val latAmNote: String? = null,
+    val mxNote: String? = null,
 )

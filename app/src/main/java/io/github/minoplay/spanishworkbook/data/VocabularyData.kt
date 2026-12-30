@@ -70,6 +70,14 @@ object VocabularyData {
             iconName = "bolt",
             accentHex = 0xFF15803D,
         ),
+        Category(
+            id = "mexican_expressions",
+            titleEn = "Mexican Expressions",
+            titleEs = "Modismos mexicanos",
+            description = "Everyday polite & casual phrases heard in Mexico",
+            iconName = "chat",
+            accentHex = 0xFF047857,
+        ),
     )
 
     val words: List<VocabWord> = listOf(
@@ -83,15 +91,15 @@ object VocabularyData {
         VocabWord("ess_07", "essentials", "Por favor", "Please", "pohr fah-BOHR", "Un vaso de agua, por favor.", "A glass of water, please.", "Phrase"),
         VocabWord("ess_08", "essentials", "Muchas gracias", "Thank you very much", "MOO-chahs GRAH-syahs", "Muchas gracias por tu ayuda.", "Thank you very much for your help.", "Phrase"),
         VocabWord("ess_09", "essentials", "De nada", "You're welcome", "deh NAH-dah", "De nada, cuando quieras.", "You're welcome, anytime.", "Phrase"),
-        VocabWord("ess_10", "essentials", "Con permiso", "Excuse me (passing by)", "kohn pehr-MEE-soh", "Con permiso, voy a pasar.", "Excuse me, I'm coming through.", "Phrase", "Very common in Latin America when moving past someone or leaving a table."),
+        VocabWord("ess_10", "essentials", "Con permiso", "Excuse me (passing by)", "kohn pehr-MEE-soh", "Con permiso, voy a pasar.", "Excuse me, I'm coming through.", "Phrase", "Very common in Mexico when moving past someone or leaving a table."),
         VocabWord("ess_11", "essentials", "Disculpa", "Excuse me / Sorry", "dees-KOOL-pah", "Disculpa, ¿tienes la hora?", "Excuse me, do you have the time?", "Phrase"),
         VocabWord("ess_12", "essentials", "Lo siento", "I'm sorry", "loh SYEHN-toh", "Lo siento, llegué tarde.", "I'm sorry, I arrived late.", "Phrase"),
         VocabWord("ess_13", "essentials", "No entiendo", "I don't understand", "noh ehn-TYEHN-doh", "No entiendo esa palabra.", "I don't understand that word.", "Phrase"),
         VocabWord("ess_14", "essentials", "Más despacio", "More slowly", "mahs dehs-PAH-syoh", "¿Puedes hablar más despacio?", "Can you speak more slowly?", "Phrase"),
         VocabWord("ess_15", "essentials", "Claro que sí", "Of course", "KLAH-roh keh see", "¿Me ayudas? Claro que sí.", "Can you help me? Of course.", "Phrase"),
-        VocabWord("ess_16", "essentials", "Ahorita", "Right now / In a bit", "ah-oh-REE-tah", "Ahorita llego a tu casa.", "I'll be at your place shortly.", "Adverb", "Classic Latin American word; meaning depends on context (now, soon, or later)."),
+        VocabWord("ess_16", "essentials", "Ahorita", "Right now / In a bit", "ah-oh-REE-tah", "Ahorita llego a tu casa.", "I'll be at your place shortly.", "Adverb", "Iconic Mexican Spanish word; can mean right now, soon, or later depending on context."),
         VocabWord("ess_17", "essentials", "Nos vemos", "See you later", "nohs BEH-mohs", "Nos vemos mañana temprano.", "See you tomorrow morning.", "Phrase"),
-        VocabWord("ess_18", "essentials", "Ustedes", "You all (plural)", "oos-TEH-dehs", "¿Ustedes quieren agua?", "Do you all want water?", "Pronoun", "Used across Latin America instead of Spain's 'vosotros'."),
+        VocabWord("ess_18", "essentials", "Ustedes", "You all (plural)", "oos-TEH-dehs", "¿Ustedes quieren agua?", "Do you all want water?", "Pronoun", "Always used in Mexico instead of Spain's 'vosotros'."),
 
         // Food & Drinks
         VocabWord("food_01", "food", "El desayuno", "Breakfast", "ehl deh-sah-YOO-noh", "El desayuno está listo.", "Breakfast is ready.", "Noun"),
@@ -102,10 +110,10 @@ object VocabularyData {
         VocabWord("food_06", "food", "El mesero", "Waiter", "ehl meh-SEH-roh", "El mesero fue muy amable.", "The waiter was very kind.", "Noun", "In Spain this is 'el camarero'."),
         VocabWord("food_07", "food", "El jugo", "Juice", "ehl HOO-goh", "Quiero un jugo de naranja.", "I want an orange juice.", "Noun", "In Spain this is 'el zumo'."),
         VocabWord("food_08", "food", "La papa", "Potato", "lah PAH-pah", "Me gustan las papas fritas.", "I like french fries.", "Noun", "In Spain this is 'la patata'."),
-        VocabWord("food_09", "food", "El aguacate", "Avocado", "ehl ah-gwah-KAH-teh", "Ponle aguacate a la tostada.", "Put avocado on the toast.", "Noun", "Called 'palta' in much of South America (Argentina, Chile, Peru)."),
+        VocabWord("food_09", "food", "El aguacate", "Avocado", "ehl ah-gwah-KAH-teh", "Ponle aguacate a la tostada.", "Put avocado on the toast.", "Noun", "Standard in Mexico (comes from Nahuatl 'āhuacatl')."),
         VocabWord("food_10", "food", "El frijol", "Bean", "ehl free-HOHL", "El arroz con frijoles sabe rico.", "The rice and beans taste great.", "Noun", "In Spain usually 'la judía' or 'la alubia'."),
         VocabWord("food_11", "food", "Picante", "Spicy", "pee-KAHN-teh", "Esta salsa está muy picante.", "This sauce is very spicy.", "Adjective"),
-        VocabWord("food_12", "food", "Rico / Sabroso", "Delicious", "REE-koh / sah-BROH-soh", "¡La comida está riquísima!", "The food is super delicious!", "Adjective"),
+        VocabWord("food_12", "food", "Rico", "Delicious / Tasty", "REE-koh", "¡La comida está riquísima!", "The food is super delicious!", "Adjective", "Very common in Mexico to say food tastes great."),
         VocabWord("food_13", "food", "La servilleta", "Napkin", "lah sehr-bee-YEH-tah", "¿Me pasas una servilleta?", "Can you pass me a napkin?", "Noun"),
         VocabWord("food_14", "food", "Para llevar", "To go / takeout", "PAH-rah yeh-BAHR", "Dos cafés para llevar, por favor.", "Two coffees to go, please.", "Phrase"),
         VocabWord("food_15", "food", "Sin hielo", "Without ice", "seen YEH-loh", "Un agua con gas sin hielo.", "A sparkling water without ice.", "Phrase"),
@@ -116,16 +124,16 @@ object VocabularyData {
         VocabWord("food_20", "food", "El pollo", "Chicken", "ehl POH-yoh", "El pollo asado es mi favorito.", "Roast chicken is my favorite.", "Noun"),
 
         // Travel & Directions
-        VocabWord("trv_01", "travel", "El carro", "Car", "ehl KAH-rroh", "Dejamos el carro en la esquina.", "We left the car on the corner.", "Noun", "In Spain this is 'el coche'; in Argentina/Uruguay often 'el auto'."),
+        VocabWord("trv_01", "travel", "El carro", "Car", "ehl KAH-rroh", "Dejamos el carro en la esquina.", "We left the car on the corner.", "Noun", "Everyday Mexican Spanish (also 'el coche' in central Mexico)."),
         VocabWord("trv_02", "travel", "El boleto", "Ticket", "ehl boh-LEH-toh", "Compré el boleto de avión ayer.", "I bought the plane ticket yesterday.", "Noun", "In Spain usually 'el billete' or 'la entrada'."),
-        VocabWord("trv_03", "travel", "El camión / bus", "Bus", "ehl kah-MYOHN", "El camión pasa cada diez minutos.", "The bus comes every ten minutes.", "Noun", "'Camión' in Mexico, 'bus' or 'colectivo' across other parts of LatAm."),
+        VocabWord("trv_03", "travel", "El camión", "Bus", "ehl kah-MYOHN", "El camión pasa cada diez minutos.", "The bus comes every ten minutes.", "Noun", "In Mexico 'camión' means city or intercity bus (not only a truck)."),
         VocabWord("trv_04", "travel", "La maleta", "Suitcase", "lah mah-LEH-tah", "Mi maleta pesa veinte kilos.", "My suitcase weighs twenty kilos.", "Noun"),
         VocabWord("trv_05", "travel", "El pasaporte", "Passport", "ehl pah-sah-POHR-teh", "No olvides tu pasaporte.", "Don't forget your passport.", "Noun"),
         VocabWord("trv_06", "travel", "La esquina", "Street corner", "lah ehs-KEE-nah", "Dobla a la derecha en la esquina.", "Turn right at the corner.", "Noun"),
         VocabWord("trv_07", "travel", "A la derecha", "To the right", "ah lah deh-REH-chah", "El banco está a la derecha.", "The bank is on the right.", "Phrase"),
         VocabWord("trv_08", "travel", "A la izquierda", "To the left", "ah lah ees-KYEHR-dah", "Sigue y gira a la izquierda.", "Keep going and turn left.", "Phrase"),
         VocabWord("trv_09", "travel", "Derecho", "Straight ahead", "deh-REH-choh", "Camina tres cuadras derecho.", "Walk three blocks straight ahead.", "Adverb", "In Spain 'todo recto' is more common."),
-        VocabWord("trv_10", "travel", "La cuadra", "City block", "lah KWAH-drah", "El parque está a dos cuadras.", "The park is two blocks away.", "Noun", "Widely used in Latin America instead of 'manzana'."),
+        VocabWord("trv_10", "travel", "La cuadra", "City block", "lah KWAH-drah", "El parque está a dos cuadras.", "The park is two blocks away.", "Noun", "Standard in Mexico for giving walking directions."),
         VocabWord("trv_11", "travel", "Cerca", "Near / close", "SEHR-kah", "La estación está muy cerca.", "The station is very close.", "Adverb"),
         VocabWord("trv_12", "travel", "Lejos", "Far", "LEH-hohs", "¿El aeropuerto queda lejos?", "Is the airport far?", "Adverb"),
         VocabWord("trv_13", "travel", "El aeropuerto", "Airport", "ehl ah-eh-roh-PWEHR-toh", "Salimos temprano al aeropuerto.", "We left early for the airport.", "Noun"),
@@ -147,7 +155,7 @@ object VocabularyData {
         VocabWord("hom_09", "home", "La ropa", "Clothes", "lah ROH-pah", "Tengo que doblar la ropa.", "I have to fold the clothes.", "Noun"),
         VocabWord("hom_10", "home", "El supermercado", "Supermarket", "ehl soo-pehr-mehr-KAH-doh", "Paso al supermercado después.", "I'll stop by the supermarket later.", "Noun"),
         VocabWord("hom_11", "home", "La tienda", "Store / shop", "lah TYEHN-dah", "La tienda de la esquina ya abrió.", "The corner store is open now.", "Noun"),
-        VocabWord("hom_12", "home", "El refrigerador", "Refrigerator", "ehl reh-free-heh-rah-DOHR", "La leche está en el refrigerador.", "The milk is in the fridge.", "Noun", "Also called 'refri' or 'heladera' in South America."),
+        VocabWord("hom_12", "home", "El refrigerador", "Refrigerator", "ehl reh-free-heh-rah-DOHR", "La leche está en el refrigerador.", "The milk is in the fridge.", "Noun", "Commonly shortened to 'el refri' in Mexico."),
         VocabWord("hom_13", "home", "La ducha", "Shower", "lah DOO-chah", "Tomo una ducha fría por la mañana.", "I take a cold shower in the morning.", "Noun"),
         VocabWord("hom_14", "home", "La basura", "Trash", "lah bah-SOO-rah", "Hay que sacar la basura hoy.", "We need to take out the trash today.", "Noun"),
         VocabWord("hom_15", "home", "Limpiar", "To clean", "leem-PYAHR", "El sábado vamos a limpiar la sala.", "On Saturday we'll clean the living room.", "Verb"),
@@ -175,7 +183,7 @@ object VocabularyData {
 
         // Work & Tech
         VocabWord("wrk_01", "work", "El celular", "Cell phone", "ehl seh-loo-LAHR", "Se me acabó la batería del celular.", "My phone battery died.", "Noun", "In Spain this is 'el móvil'."),
-        VocabWord("wrk_02", "work", "La computadora", "Computer", "lah kohm-poo-tah-DOH-rah", "Trabajo todo el día en la computadora.", "I work on the computer all day.", "Noun", "In Spain this is 'el ordenador'."),
+        VocabWord("wrk_02", "work", "La computadora", "Computer", "lah kohm-poo-tah-DOH-rah", "Trabajo todo el día en la computadora.", "I work on the computer all day.", "Noun", "Often shortened to 'la compu' in casual Mexican Spanish."),
         VocabWord("wrk_03", "work", "La pantalla", "Screen", "lah pahn-TAH-yah", "La pantalla está muy brillante.", "The screen is very bright.", "Noun"),
         VocabWord("wrk_04", "work", "El cargador", "Charger", "ehl kahr-gah-DOHR", "¿Me prestas tu cargador?", "Can I borrow your charger?", "Noun"),
         VocabWord("wrk_05", "work", "La contraseña", "Password", "lah kohn-trah-SEH-nyah", "Olvidé mi contraseña otra vez.", "I forgot my password again.", "Noun"),
@@ -205,7 +213,7 @@ object VocabularyData {
         VocabWord("ppl_11", "people", "Listo", "Ready / clever", "LEES-toh", "¿Ya estás listo para salir?", "Are you ready to head out?", "Adjective"),
         VocabWord("ppl_12", "people", "Emocionado", "Excited", "eh-moh-syoh-NAH-doh", "Estoy emocionado por el viaje.", "I'm excited about the trip.", "Adjective"),
         VocabWord("ppl_13", "people", "Tranquilo", "Calm / relaxed", "trahn-KEE-loh", "Todo va a salir bien, tranquilo.", "Everything will be fine, relax.", "Adjective"),
-        VocabWord("ppl_14", "people", "Platicar", "To chat", "plah-tee-KAHR", "Me encanta platicar contigo.", "I love chatting with you.", "Verb", "Very common in Mexico and Central America; 'charlar' is also used."),
+        VocabWord("ppl_14", "people", "Platicar", "To chat", "plah-tee-KAHR", "Me encanta platicar contigo.", "I love chatting with you.", "Verb", "The everyday Mexican Spanish word for having a chat."),
         VocabWord("ppl_15", "people", "El nombre", "Name", "ehl NOHM-breh", "¿Cuál es tu nombre completo?", "What is your full name?", "Noun"),
         VocabWord("ppl_16", "people", "La gente", "People", "lah HEHN-teh", "Hay mucha gente en la plaza.", "There are a lot of people in the square.", "Noun"),
 
@@ -228,8 +236,28 @@ object VocabularyData {
         VocabWord("vrb_16", "verbs", "Encontrar", "To find", "ehn-kohn-TRAHR", "Por fin encontré la dirección.", "I finally found the address.", "Verb"),
         VocabWord("vrb_17", "verbs", "Comprar", "To buy", "kohm-PRAHR", "Voy a comprar café en grano.", "I'm going to buy coffee beans.", "Verb"),
         VocabWord("vrb_18", "verbs", "Pagar", "To pay", "pah-GAHR", "¿Puedo pagar con tarjeta?", "Can I pay by card?", "Verb"),
-        VocabWord("vrb_19", "verbs", "Llevar", "To take / wear / carry", "yeh-BAHR", "Lleva una chamarra por si llueve.", "Bring a jacket in case it rains.", "Verb"),
+        VocabWord("vrb_19", "verbs", "Llevar", "To take / wear / carry", "yeh-BAHR", "Lleva una chamarra por si llueve.", "Bring a jacket in case it rains.", "Verb", "'Chamarra' is the Mexican word for jacket."),
         VocabWord("vrb_20", "verbs", "Empezar", "To start / begin", "ehm-peh-SAHR", "Vamos a empezar la práctica.", "Let's start the practice.", "Verb"),
+
+        // Mexican Expressions (Modismos mexicanos)
+        VocabWord("mex_01", "mexican_expressions", "¿Mande?", "Pardon? / Yes?", "MAHN-deh", "¿Mande? No te escuché bien.", "Pardon? I didn't hear you clearly.", "Phrase", "Very polite and distinctively Mexican reply when someone calls you or you want them to repeat."),
+        VocabWord("mex_02", "mexican_expressions", "¿Qué onda?", "What's up?", "keh OHN-dah", "¡Hola! ¿Qué onda? ¿Cómo va todo?", "Hey! What's up? How's everything going?", "Phrase", "The classic casual Mexican greeting among friends."),
+        VocabWord("mex_03", "mexican_expressions", "Órale", "Alright / Wow / Come on", "OH-rah-leh", "¡Órale, qué buena idea!", "Awesome, what a great idea!", "Expression", "All-purpose Mexican expression showing agreement, surprise, or encouragement."),
+        VocabWord("mex_04", "mexican_expressions", "Chido", "Cool / Awesome", "CHEE-doh", "Tu celular nuevo está muy chido.", "Your new phone is really cool.", "Adjective", "Very popular casual Mexican Spanish word for 'cool'."),
+        VocabWord("mex_05", "mexican_expressions", "Sale", "Sounds good / Deal", "SAH-leh", "Nos vemos a las seis. ¡Sale!", "See you at six. Sounds good!", "Expression", "Used constantly in Mexico to confirm plans or say OK."),
+        VocabWord("mex_06", "mexican_expressions", "Buen provecho", "Enjoy your meal", "bwehn proh-BEH-choh", "Buen provecho, que disfruten la cena.", "Enjoy your meal, have a great dinner.", "Phrase", "Polite to say when entering a restaurant or passing anyone eating."),
+        VocabWord("mex_07", "mexican_expressions", "Al rato", "Later / In a while", "ahl RRAH-toh", "Al rato te mando el mensaje.", "I'll send you the message later.", "Phrase", "Everyday Mexican way to say 'later today'."),
+        VocabWord("mex_08", "mexican_expressions", "Ni modo", "Oh well / Too bad", "nee MOH-doh", "Se canceló el plan, ni modo.", "The plan got canceled, oh well.", "Phrase", "Classic Mexican phrase meaning 'nothing we can do about it'."),
+        VocabWord("mex_09", "mexican_expressions", "Ándale", "Come on / Right on", "AHN-dah-leh", "¡Ándale, ya vamos tarde!", "Come on, we're already running late!", "Expression", "Encourages someone to hurry, or means 'exactly / there you go!'."),
+        VocabWord("mex_10", "mexican_expressions", "Echar la mano", "To lend a hand", "eh-CHAHR lah MAH-noh", "¿Me echas la mano con estas bolsas?", "Can you give me a hand with these bags?", "Phrase", "Friendly Mexican idiom for helping someone out."),
+        VocabWord("mex_11", "mexican_expressions", "¡No manches!", "No way! / Come on!", "noh MAHN-chehs", "¡No manches, qué rápido pasó el año!", "No way, the year went by so fast!", "Expression", "Polite, family-friendly expression of disbelief or surprise."),
+        VocabWord("mex_12", "mexican_expressions", "Qué padre", "How cool!", "keh PAH-dreh", "¡Qué padre que fuiste a Guadalajara!", "How cool that you went to Guadalajara!", "Phrase", "'Padre' means 'cool/great' in Mexican Spanish."),
+        VocabWord("mex_13", "mexican_expressions", "¿Cómo ves?", "What do you think?", "KOH-moh behs", "Pedimos tacos, ¿cómo ves?", "Let's order tacos, what do you think?", "Phrase", "Natural Mexican way to ask for someone's opinion."),
+        VocabWord("mex_14", "mexican_expressions", "Me late", "I'm down / Sounds good", "meh LAH-teh", "Sí me late ir al cine hoy.", "Yeah, I'm down to go to the movies today.", "Phrase", "Literally 'it beats for me' — means 'I like that idea'."),
+        VocabWord("mex_15", "mexican_expressions", "Qué pena", "How embarrassing / Excuse me", "keh PEH-nah", "Qué pena llegar tan tarde.", "I'm so embarrassed to arrive so late.", "Phrase", "In Mexico 'pena' usually means shyness or embarrassment rather than sadness."),
+        VocabWord("mex_16", "mexican_expressions", "Pasarla bien", "To have a good time", "pah-SAHR-lah byehn", "Espero que la pases muy bien.", "I hope you have a great time.", "Phrase", "Very common farewell or wish for a trip or weekend."),
+        VocabWord("mex_17", "mexican_expressions", "El depa", "Apartment", "ehl DEH-pah", "Renté un depa cerca del parque.", "I rented an apartment near the park.", "Noun", "Short for 'el departamento' in everyday Mexican speech."),
+        VocabWord("mex_18", "mexican_expressions", "La lana", "Money (slang)", "lah LAH-nah", "No traigo mucha lana hoy.", "I don't have much cash on me today.", "Noun", "Casual Mexican slang for money."),
     )
 
     fun wordsForCategory(categoryId: String): List<VocabWord> =
