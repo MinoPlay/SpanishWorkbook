@@ -4,7 +4,11 @@ An offline-first Android app built with **Kotlin** and **Jetpack Compose** for p
 
 ## Features
 
-- **9 curated Mexican Spanish categories** (160 words & phrases with example sentences, phonetic hints, and Mexico usage notes):
+- **12 built-in Mexican Spanish categories + My Custom Words** (214 built-in words & phrases + unlimited custom words/phrases):
+  - Checking In & Your Day (`¿Cómo te fue?`)
+  - Feelings & Moods (`Cómo te sientes`)
+  - Partner & Affection (`Con mi pareja`)
+  - My Custom Words (`Mis palabras y frases`)
   - Essentials & Greetings (`Saludos y esenciales`)
   - Food & Drinks (`Comida y bebida`)
   - Travel & Directions (`Viajes y direcciones`)
@@ -14,6 +18,7 @@ An offline-first Android app built with **Kotlin** and **Jetpack Compose** for p
   - People & Family (`Personas y familia`)
   - Useful Verbs (`Verbos útiles`)
   - Mexican Expressions (`Modismos mexicanos`)
+- **Custom words & phrases:** Add your own Spanish/English words or phrases directly into any category (or **My Custom Words**), preview pronunciation before saving, delete custom entries anytime, and practice them seamlessly in Flashcards and Quizzes.
 - **Bidirectional practice:** Toggle between **ES → EN**, **EN → ES**, or **Mixed (ES ↔ EN)** at any time.
 - **Two practice modes:**
   - **Flashcards** with tap-to-reveal translations, example sentences, Mexico usage notes, and spaced re-queuing ("Again" vs "Got it").

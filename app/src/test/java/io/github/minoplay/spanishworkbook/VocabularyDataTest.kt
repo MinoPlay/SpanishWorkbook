@@ -12,6 +12,7 @@ class VocabularyDataTest {
     fun allCategoriesHaveWords() {
         assertTrue(VocabularyData.categories.isNotEmpty())
         for (category in VocabularyData.categories) {
+            if (category.id == VocabularyData.CUSTOM_CATEGORY_ID) continue
             val words = VocabularyData.wordsForCategory(category.id)
             assertTrue("Category ${category.id} should have at least 10 words", words.size >= 10)
         }
@@ -66,5 +67,37 @@ class VocabularyDataTest {
         assertTrue(onlineMx > offlineEs)
         assertEquals("Mexican Spanish (es-MX)", SpanishSpeaker.formatVoiceLabel("es-MX", false))
         assertEquals("Fallback: US Spanish (es-US)", SpanishSpeaker.formatVoiceLabel("es-US", false))
+    }
+
+    @Test
+    fun partnerAndDailyLifeCategoriesArePopulated() {
+        listOf("check_ins", "feelings", "partner").forEach { id ->
+            assertTrue("Expected category $id", VocabularyData.categoryById(id) != null)
+            assertTrue(
+                "Expected at least 15 words in $id",
+                VocabularyData.wordsForCategory(id).size >= 15,
+            )
+        }
+    }
+
+    @Test
+    fun customWordsMergeIntoCategoryAndQuizPool() {
+        val custom = io.github.minoplay.spanishworkbook.model.VocabWord(
+            id = "custom_test_1",
+            categoryId = "partner",
+            spanish = "¿Cómo dormiste?",
+            english = "How did you sleep?",
+            phoneticHint = "",
+            exampleEs = "",
+            exampleEn = "",
+            partOfSpeech = "Custom",
+            isCustom = true,
+        )
+        val merged = VocabularyData.allWords(listOf(custom))
+        assertEquals(VocabularyData.words.size + 1, merged.size)
+        assertTrue(VocabularyData.wordsForCategory("partner", listOf(custom)).any { it.id == custom.id })
+        val options = VocabularyData.buildQuizOptions(custom, pool = merged, randomSeed = 3)
+        assertEquals(4, options.size)
+        assertTrue(options.any { it.id == custom.id })
     }
 }

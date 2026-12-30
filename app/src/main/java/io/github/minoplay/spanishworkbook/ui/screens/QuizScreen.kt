@@ -62,6 +62,7 @@ private data class QuizQuestion(
 fun QuizScreen(
     title: String,
     initialWords: List<VocabWord>,
+    distractorPool: List<VocabWord>,
     direction: PracticeDirection,
     autoPlayAudio: Boolean,
     audioReady: Boolean,
@@ -81,7 +82,11 @@ fun QuizScreen(
             }
             QuizQuestion(
                 target = word,
-                options = VocabularyData.buildQuizOptions(word, randomSeed = restartSeed * 100 + idx),
+                options = VocabularyData.buildQuizOptions(
+                    target = word,
+                    pool = distractorPool,
+                    randomSeed = restartSeed * 100 + idx,
+                ),
                 esToEn = esToEn,
             )
         }
@@ -307,20 +312,28 @@ fun QuizScreen(
                             verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             Text(
-                                text = "${question.target.spanish} (${question.target.phoneticHint})",
+                                text = if (question.target.phoneticHint.isNotBlank()) {
+                                    "${question.target.spanish} (${question.target.phoneticHint})"
+                                } else {
+                                    question.target.spanish
+                                },
                                 style = MaterialTheme.typography.titleMedium,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                             )
-                            Text(
-                                text = question.target.exampleEs,
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.Medium,
-                            )
-                            Text(
-                                text = question.target.exampleEn,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
+                            if (question.target.exampleEs.isNotBlank()) {
+                                Text(
+                                    text = question.target.exampleEs,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Medium,
+                                )
+                            }
+                            if (question.target.exampleEn.isNotBlank()) {
+                                Text(
+                                    text = question.target.exampleEn,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
                         }
                     }
                 }

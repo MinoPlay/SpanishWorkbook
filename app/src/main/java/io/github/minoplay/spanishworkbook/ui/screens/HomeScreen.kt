@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ListAlt
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
@@ -63,6 +64,7 @@ import io.github.minoplay.spanishworkbook.ui.components.categoryIcon
 @Composable
 fun HomeScreen(
     masteredIds: Set<String>,
+    customWords: List<io.github.minoplay.spanishworkbook.model.VocabWord>,
     streak: Int,
     totalReviews: Int,
     direction: PracticeDirection,
@@ -79,12 +81,15 @@ fun HomeScreen(
     onStartPracticeAll: () -> Unit,
     onStartCategory: (Category) -> Unit,
     onBrowseCategory: (Category) -> Unit,
+    onAddWordClick: () -> Unit,
     onResetProgress: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var showResetDialog by remember { mutableStateOf(false) }
-    val totalWords = VocabularyData.words.size
-    val overallProgress = if (totalWords > 0) masteredIds.size.toFloat() / totalWords else 0f
+    val allWords = remember(customWords) { VocabularyData.allWords(customWords) }
+    val totalWords = allWords.size
+    val masteredCount = allWords.count { it.id in masteredIds }
+    val overallProgress = if (totalWords > 0) masteredCount.toFloat() / totalWords else 0f
 
     if (showResetDialog) {
         AlertDialog(
@@ -157,7 +162,7 @@ fun HomeScreen(
                     ) {
                         Column {
                             Text(
-                                text = "${masteredIds.size} / $totalWords mastered",
+                                text = "$masteredCount / $totalWords mastered",
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onPrimaryContainer,
                             )
@@ -373,15 +378,30 @@ fun HomeScreen(
         }
 
         item {
-            Text(
-                text = "Categories",
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(top = 4.dp),
-            )
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "Categories",
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                OutlinedButton(
+                    onClick = onAddWordClick,
+                    shape = RoundedCornerShape(12.dp),
+                ) {
+                    Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Add word")
+                }
+            }
         }
 
         items(VocabularyData.categories, key = { it.id }) { category ->
-            val words = VocabularyData.wordsForCategory(category.id)
+            val words = VocabularyData.wordsForCategory(category.id, customWords)
             val masteredInCat = words.count { it.id in masteredIds }
             CategoryCard(
                 category = category,
@@ -476,6 +496,7 @@ private fun CategoryCard(
             ) {
                 Button(
                     onClick = onPractice,
+                    enabled = totalCount > 0,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.weight(1f),
                 ) {

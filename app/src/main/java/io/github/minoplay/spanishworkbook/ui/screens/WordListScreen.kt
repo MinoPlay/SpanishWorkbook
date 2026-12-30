@@ -17,7 +17,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RadioButtonUnchecked
 import androidx.compose.material.icons.rounded.Search
@@ -51,6 +53,8 @@ fun WordListScreen(
     audioReady: Boolean,
     onSpeak: (String, Boolean) -> Unit,
     onToggleMastered: (String, Boolean) -> Unit,
+    onAddWordClick: () -> Unit,
+    onDeleteCustomWord: (String) -> Unit,
     onStartFlashcards: () -> Unit,
     onStartQuiz: () -> Unit,
     onBack: () -> Unit,
@@ -96,6 +100,7 @@ fun WordListScreen(
         ) {
             Button(
                 onClick = onStartFlashcards,
+                enabled = words.isNotEmpty(),
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp),
             ) {
@@ -105,10 +110,19 @@ fun WordListScreen(
             }
             OutlinedButton(
                 onClick = onStartQuiz,
+                enabled = words.isNotEmpty(),
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp),
             ) {
                 Text("Quiz")
+            }
+            OutlinedButton(
+                onClick = onAddWordClick,
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Icon(Icons.Rounded.Add, contentDescription = "Add word", modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(4.dp))
+                Text("Add")
             }
         }
 
@@ -157,12 +171,23 @@ fun WordListScreen(
                                     style = MaterialTheme.typography.bodyLarge,
                                     color = MaterialTheme.colorScheme.primary,
                                 )
-                                Text(
-                                    text = word.phoneticHint,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    fontStyle = FontStyle.Italic,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
+                                if (word.phoneticHint.isNotBlank()) {
+                                    Text(
+                                        text = word.phoneticHint,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontStyle = FontStyle.Italic,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+                            if (word.isCustom) {
+                                IconButton(onClick = { onDeleteCustomWord(word.id) }) {
+                                    Icon(
+                                        Icons.Rounded.DeleteOutline,
+                                        contentDescription = "Delete custom word",
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
                             IconButton(
                                 onClick = { onSpeak(word.spanish, false) },
@@ -191,16 +216,20 @@ fun WordListScreen(
                             }
                         }
 
-                        Text(
-                            text = word.exampleEs,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium,
-                        )
-                        Text(
-                            text = word.exampleEn,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (word.exampleEs.isNotBlank()) {
+                            Text(
+                                text = word.exampleEs,
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        if (word.exampleEn.isNotBlank()) {
+                            Text(
+                                text = word.exampleEn,
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         if (word.mxNote != null) {
                             Text(
                                 text = "Mexico note: ${word.mxNote}",

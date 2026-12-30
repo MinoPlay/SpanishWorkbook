@@ -30,4 +30,5 @@ data class VocabWord(
     val exampleEn: String,
     val partOfSpeech: String,
     val mxNote: String? = null,
+    val isCustom: Boolean = false,
 )

@@ -12,10 +12,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import io.github.minoplay.spanishworkbook.audio.SpanishSpeaker
 import io.github.minoplay.spanishworkbook.audio.TtsStatus
+import io.github.minoplay.spanishworkbook.data.CustomWordStore
 import io.github.minoplay.spanishworkbook.data.ProgressStore
 import io.github.minoplay.spanishworkbook.data.VocabularyData
 import io.github.minoplay.spanishworkbook.model.Category
 import io.github.minoplay.spanishworkbook.model.PracticeMode
+import io.github.minoplay.spanishworkbook.ui.components.AddWordDialog
 import io.github.minoplay.spanishworkbook.ui.screens.FlashcardScreen
 import io.github.minoplay.spanishworkbook.ui.screens.HomeScreen
 import io.github.minoplay.spanishworkbook.ui.screens.QuizScreen
@@ -31,15 +33,18 @@ private sealed interface Screen {
 @Composable
 fun SpanishWorkbookApp(
     progressStore: ProgressStore,
+    customWordStore: CustomWordStore,
     speaker: SpanishSpeaker,
 ) {
     var currentScreen by remember { mutableStateOf<Screen>(Screen.Home) }
     var masteredIds by remember { mutableStateOf(progressStore.getMasteredIds()) }
+    var customWords by remember { mutableStateOf(customWordStore.loadWords()) }
     var streak by remember { mutableIntStateOf(progressStore.getStreak()) }
     var totalReviews by remember { mutableIntStateOf(progressStore.getTotalReviews()) }
     var direction by remember { mutableStateOf(progressStore.getDirection()) }
     var mode by remember { mutableStateOf(progressStore.getMode()) }
     var autoPlayAudio by remember { mutableStateOf(progressStore.getAutoPlayAudio()) }
+    var addDialogInitialCategoryId by remember { mutableStateOf<String?>(null) }
 
     fun recordResult(wordId: String, mastered: Boolean) {
         progressStore.setMastered(wordId, mastered)
@@ -50,6 +55,29 @@ fun SpanishWorkbookApp(
     }
 
     val audioReady = speaker.status == TtsStatus.READY
+    val allWords = remember(customWords) { VocabularyData.allWords(customWords) }
+
+    addDialogInitialCategoryId?.let { initialCategory ->
+        AddWordDialog(
+            initialCategoryId = initialCategory,
+            audioReady = audioReady,
+            onPreviewAudio = { speaker.speak(it, false) },
+            onSave = { categoryId, spanish, english, phoneticHint, exampleEs, exampleEn, mxNote ->
+                customWordStore.addWord(
+                    categoryId = categoryId,
+                    spanish = spanish,
+                    english = english,
+                    phoneticHint = phoneticHint,
+                    exampleEs = exampleEs,
+                    exampleEn = exampleEn,
+                    mxNote = mxNote,
+                )
+                customWords = customWordStore.loadWords()
+                addDialogInitialCategoryId = null
+            },
+            onDismiss = { addDialogInitialCategoryId = null },
+        )
+    }
 
     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
         val contentModifier = Modifier.padding(innerPadding)
@@ -57,6 +85,7 @@ fun SpanishWorkbookApp(
         when (val screen = currentScreen) {
             is Screen.Home -> HomeScreen(
                 masteredIds = masteredIds,
+                customWords = customWords,
                 streak = streak,
                 totalReviews = totalReviews,
                 direction = direction,
@@ -96,6 +125,9 @@ fun SpanishWorkbookApp(
                 onBrowseCategory = { category ->
                     currentScreen = Screen.WordList(category)
                 },
+                onAddWordClick = {
+                    addDialogInitialCategoryId = VocabularyData.CUSTOM_CATEGORY_ID
+                },
                 onResetProgress = {
                     progressStore.resetProgress()
                     masteredIds = emptySet()
@@ -106,7 +138,9 @@ fun SpanishWorkbookApp(
             )
 
             is Screen.Flashcards -> {
-                val words = screen.category?.let { VocabularyData.wordsForCategory(it.id) } ?: VocabularyData.words
+                val words = screen.category?.let {
+                    VocabularyData.wordsForCategory(it.id, customWords)
+                } ?: allWords
                 val title = screen.category?.titleEn ?: "All Categories"
                 FlashcardScreen(
                     title = title,
@@ -126,11 +160,14 @@ fun SpanishWorkbookApp(
             }
 
             is Screen.Quiz -> {
-                val words = screen.category?.let { VocabularyData.wordsForCategory(it.id) } ?: VocabularyData.words
+                val words = screen.category?.let {
+                    VocabularyData.wordsForCategory(it.id, customWords)
+                } ?: allWords
                 val title = screen.category?.titleEn ?: "All Categories"
                 QuizScreen(
                     title = title,
                     initialWords = words,
+                    distractorPool = allWords,
                     direction = direction,
                     autoPlayAudio = autoPlayAudio,
                     audioReady = audioReady,
@@ -146,12 +183,21 @@ fun SpanishWorkbookApp(
 
             is Screen.WordList -> WordListScreen(
                 category = screen.category,
-                words = VocabularyData.wordsForCategory(screen.category.id),
+                words = VocabularyData.wordsForCategory(screen.category.id, customWords),
                 masteredIds = masteredIds,
                 audioReady = audioReady,
                 onSpeak = { text, slow -> speaker.speak(text, slow) },
                 onToggleMastered = { wordId, isMastered ->
                     progressStore.setMastered(wordId, isMastered)
+                    masteredIds = progressStore.getMasteredIds()
+                },
+                onAddWordClick = {
+                    addDialogInitialCategoryId = screen.category.id
+                },
+                onDeleteCustomWord = { wordId ->
+                    customWordStore.deleteWord(wordId)
+                    progressStore.setMastered(wordId, false)
+                    customWords = customWordStore.loadWords()
                     masteredIds = progressStore.getMasteredIds()
                 },
                 onStartFlashcards = { currentScreen = Screen.Flashcards(screen.category) },

@@ -213,14 +213,16 @@ fun FlashcardScreen(
                         )
 
                         if (cardIsSpanishPrompt) {
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                text = currentWord.phoneticHint,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontStyle = FontStyle.Italic,
-                                textAlign = TextAlign.Center,
-                            )
+                            if (currentWord.phoneticHint.isNotBlank()) {
+                                Spacer(Modifier.height(8.dp))
+                                Text(
+                                    text = currentWord.phoneticHint,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    fontStyle = FontStyle.Italic,
+                                    textAlign = TextAlign.Center,
+                                )
+                            }
                             Spacer(Modifier.height(16.dp))
                             AudioButtons(
                                 enabled = audioReady,
@@ -247,14 +249,16 @@ fun FlashcardScreen(
                             )
 
                             if (!cardIsSpanishPrompt) {
-                                Spacer(Modifier.height(6.dp))
-                                Text(
-                                    text = currentWord.phoneticHint,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontStyle = FontStyle.Italic,
-                                    textAlign = TextAlign.Center,
-                                )
+                                if (currentWord.phoneticHint.isNotBlank()) {
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(
+                                        text = currentWord.phoneticHint,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        fontStyle = FontStyle.Italic,
+                                        textAlign = TextAlign.Center,
+                                    )
+                                }
                                 Spacer(Modifier.height(12.dp))
                                 AudioButtons(
                                     enabled = audioReady,
@@ -263,57 +267,63 @@ fun FlashcardScreen(
                                 )
                             }
 
-                            Spacer(Modifier.height(20.dp))
+                            if (currentWord.exampleEs.isNotBlank() || currentWord.mxNote != null) {
+                                Spacer(Modifier.height(20.dp))
 
-                            Surface(
-                                shape = RoundedCornerShape(16.dp),
-                                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Column(
-                                    modifier = Modifier.padding(14.dp),
-                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                Surface(
+                                    shape = RoundedCornerShape(16.dp),
+                                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f),
+                                    modifier = Modifier.fillMaxWidth(),
                                 ) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.SpaceBetween,
+                                    Column(
+                                        modifier = Modifier.padding(14.dp),
+                                        verticalArrangement = Arrangement.spacedBy(4.dp),
                                     ) {
-                                        Text(
-                                            text = "Example",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.secondary,
-                                        )
-                                        TextButton(
-                                            onClick = { onSpeak(currentWord.exampleEs, false) },
-                                            enabled = audioReady,
-                                        ) {
-                                            Icon(
-                                                Icons.AutoMirrored.Rounded.VolumeUp,
-                                                contentDescription = "Play example",
-                                                modifier = Modifier.size(16.dp),
+                                        if (currentWord.exampleEs.isNotBlank()) {
+                                            Row(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                verticalAlignment = Alignment.CenterVertically,
+                                                horizontalArrangement = Arrangement.SpaceBetween,
+                                            ) {
+                                                Text(
+                                                    text = "Example",
+                                                    style = MaterialTheme.typography.labelMedium,
+                                                    color = MaterialTheme.colorScheme.secondary,
+                                                )
+                                                TextButton(
+                                                    onClick = { onSpeak(currentWord.exampleEs, false) },
+                                                    enabled = audioReady,
+                                                ) {
+                                                    Icon(
+                                                        Icons.AutoMirrored.Rounded.VolumeUp,
+                                                        contentDescription = "Play example",
+                                                        modifier = Modifier.size(16.dp),
+                                                    )
+                                                    Spacer(Modifier.width(4.dp))
+                                                    Text("Hear sentence")
+                                                }
+                                            }
+                                            Text(
+                                                text = currentWord.exampleEs,
+                                                style = MaterialTheme.typography.bodyLarge,
+                                                fontWeight = FontWeight.Medium,
                                             )
-                                            Spacer(Modifier.width(4.dp))
-                                            Text("Hear sentence")
+                                            if (currentWord.exampleEn.isNotBlank()) {
+                                                Text(
+                                                    text = currentWord.exampleEn,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                                )
+                                            }
                                         }
-                                    }
-                                    Text(
-                                        text = currentWord.exampleEs,
-                                        style = MaterialTheme.typography.bodyLarge,
-                                        fontWeight = FontWeight.Medium,
-                                    )
-                                    Text(
-                                        text = currentWord.exampleEn,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    if (currentWord.mxNote != null) {
-                                        Spacer(Modifier.height(6.dp))
-                                        Text(
-                                            text = "Mexico note: ${currentWord.mxNote}",
-                                            style = MaterialTheme.typography.labelMedium,
-                                            color = MaterialTheme.colorScheme.primary,
-                                        )
+                                        if (currentWord.mxNote != null) {
+                                            if (currentWord.exampleEs.isNotBlank()) Spacer(Modifier.height(6.dp))
+                                            Text(
+                                                text = "Mexico note: ${currentWord.mxNote}",
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = MaterialTheme.colorScheme.primary,
+                                            )
+                                        }
                                     }
                                 }
                             }

@@ -10,10 +10,14 @@ import androidx.compose.material.icons.automirrored.rounded.Chat
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Bolt
+import androidx.compose.material.icons.rounded.BookmarkAdd
+import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Flight
+import androidx.compose.material.icons.rounded.Forum
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Laptop
+import androidx.compose.material.icons.rounded.Mood
 import androidx.compose.material.icons.rounded.Restaurant
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.SlowMotionVideo
@@ -39,6 +43,10 @@ fun categoryIcon(iconName: String): ImageVector = when (iconName) {
     "groups" -> Icons.Rounded.Groups
     "bolt" -> Icons.Rounded.Bolt
     "chat" -> Icons.AutoMirrored.Rounded.Chat
+    "favorite" -> Icons.Rounded.Favorite
+    "forum" -> Icons.Rounded.Forum
+    "mood" -> Icons.Rounded.Mood
+    "bookmark_add" -> Icons.Rounded.BookmarkAdd
     else -> Icons.AutoMirrored.Rounded.MenuBook
 }
 

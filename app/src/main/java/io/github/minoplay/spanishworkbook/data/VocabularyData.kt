@@ -5,7 +5,41 @@ import io.github.minoplay.spanishworkbook.model.VocabWord
 
 object VocabularyData {
 
+    const val CUSTOM_CATEGORY_ID = "custom_words"
+
     val categories: List<Category> = listOf(
+        Category(
+            id = "check_ins",
+            titleEn = "Checking In & Your Day",
+            titleEs = "¿Cómo te fue?",
+            description = "Morning check-ins, daily updates, and what you've been up to",
+            iconName = "forum",
+            accentHex = 0xFFE11D48,
+        ),
+        Category(
+            id = "feelings",
+            titleEn = "Feelings & Moods",
+            titleEs = "Cómo te sientes",
+            description = "Words & phrases for energy, mood, and caring check-ins",
+            iconName = "mood",
+            accentHex = 0xFFEA580C,
+        ),
+        Category(
+            id = "partner",
+            titleEn = "Partner & Affection",
+            titleEs = "Con mi pareja",
+            description = "Warm Mexican Spanish for everyday closeness & support",
+            iconName = "favorite",
+            accentHex = 0xFFBE185D,
+        ),
+        Category(
+            id = CUSTOM_CATEGORY_ID,
+            titleEn = "My Custom Words",
+            titleEs = "Mis palabras y frases",
+            description = "Words and phrases you add for your own practice",
+            iconName = "bookmark_add",
+            accentHex = 0xFF0F766E,
+        ),
         Category(
             id = "essentials",
             titleEn = "Essentials & Greetings",
@@ -81,6 +115,66 @@ object VocabularyData {
     )
 
     val words: List<VocabWord> = listOf(
+        // Checking In & Your Day (¿Cómo te fue?)
+        VocabWord("chk_01", "check_ins", "¿Cómo te fue hoy?", "How did your day go?", "KOH-moh teh fweh oy", "Hola amor, ¿cómo te fue hoy en el trabajo?", "Hi love, how did your day go at work?", "Phrase", "Classic everyday Mexican check-in question."),
+        VocabWord("chk_02", "check_ins", "¿Cómo amaneciste?", "How did you wake up? / Sleep well?", "KOH-moh ah-mah-neh-SEES-teh", "Buenos días, ¿cómo amaneciste hoy?", "Good morning, how are you feeling this morning?", "Phrase", "Warm, super common Mexican morning greeting with a partner or family."),
+        VocabWord("chk_03", "check_ins", "¿Qué has hecho?", "What have you been up to?", "keh ahs EH-choh", "¿Qué has hecho toda la tarde?", "What have you been up to all afternoon?", "Phrase"),
+        VocabWord("chk_04", "check_ins", "¿Cómo vas?", "How's it going? / How are you holding up?", "KOH-moh bahs", "¿Cómo vas con tu día?", "How's your day going so far?", "Phrase"),
+        VocabWord("chk_05", "check_ins", "Cuéntame", "Tell me about it", "KWEHN-tah-meh", "Cuéntame cómo te fue con tus amigas.", "Tell me how it went with your friends.", "Phrase"),
+        VocabWord("chk_06", "check_ins", "¿Ya comiste?", "Have you eaten yet?", "yah koh-MEES-teh", "¿Ya comiste o te preparo algo?", "Have you eaten yet or should I make you something?", "Phrase", "A very caring, everyday way Mexicans show affection."),
+        VocabWord("chk_07", "check_ins", "¿Dormiste bien?", "Did you sleep well?", "dohr-MEES-teh byehn", "¿Dormiste bien anoche?", "Did you sleep well last night?", "Phrase"),
+        VocabWord("chk_08", "check_ins", "Mi día estuvo pesado", "My day was rough / heavy", "mee DEE-ah ehs-TOO-boh peh-SAH-doh", "Hoy mi día estuvo muy pesado.", "Today my day was really rough.", "Phrase", "In Mexico 'pesado' describes a draining or intense day."),
+        VocabWord("chk_09", "check_ins", "Mi día estuvo tranquilo", "My day was calm / chill", "mee DEE-ah ehs-TOO-boh trahn-KEE-loh", "Por suerte mi día estuvo tranquilo.", "Luckily my day was chill.", "Phrase"),
+        VocabWord("chk_10", "check_ins", "Ando ocupado", "I've been busy", "AHN-doh oh-koo-PAH-doh", "Perdón, ando ocupado ahorita.", "Sorry, I'm busy right now.", "Phrase", "Using 'andar' instead of 'estar' sounds very natural in Mexico."),
+        VocabWord("chk_11", "check_ins", "Acabo de llegar", "I just got home / arrived", "ah-KAH-boh deh yeh-GAHR", "Ya acabo de llegar a la casa.", "I just got home.", "Phrase"),
+        VocabWord("chk_12", "check_ins", "Ya voy en camino", "I'm on my way", "yah boy ehn kah-MEE-noh", "Ya voy en camino, llego en quince.", "I'm on my way, I'll be there in fifteen.", "Phrase"),
+        VocabWord("chk_13", "check_ins", "¿Qué planes tienes?", "What are your plans?", "keh PLAH-nehs TYEH-nehs", "¿Qué planes tienes para hoy?", "What are your plans for today?", "Phrase"),
+        VocabWord("chk_14", "check_ins", "¿A qué hora sales?", "What time do you get off / leave?", "ah keh OH-rah SAH-lehs", "¿A qué hora sales de trabajar?", "What time do you finish work?", "Phrase"),
+        VocabWord("chk_15", "check_ins", "Lo normal", "The usual", "loh nohr-MAHL", "¿Qué hiciste? Lo normal, trabajar y descansar.", "What did you do? The usual, work and rest.", "Phrase"),
+        VocabWord("chk_16", "check_ins", "Mucho trabajo", "Lots of work", "MOO-choh trah-BAH-hoh", "Hoy tuve mucho trabajo y reuniones.", "Today I had lots of work and meetings.", "Phrase"),
+        VocabWord("chk_17", "check_ins", "Anoche", "Last night", "ah-NOH-cheh", "Anoche dormí súper bien.", "Last night I slept super well.", "Adverb"),
+        VocabWord("chk_18", "check_ins", "Hace rato", "A while ago / Earlier", "AH-seh RRAH-toh", "Te mandé mensaje hace rato.", "I sent you a message earlier.", "Phrase"),
+
+        // Feelings & Moods (Cómo te sientes)
+        VocabWord("fel_01", "feelings", "¿Cómo te sientes?", "How are you feeling?", "KOH-moh teh SYEHN-tehs", "¿Cómo te sientes hoy, mejor?", "How are you feeling today, better?", "Phrase"),
+        VocabWord("fel_02", "feelings", "Agotado / Exhausto", "Exhausted / Drained", "ah-goh-TAH-doh", "Llegué agotado a la casa.", "I got home exhausted.", "Adjective", "Use 'agotada' when speaking about a woman."),
+        VocabWord("fel_03", "feelings", "Estresado", "Stressed", "ehs-treh-SAH-doh", "Me siento un poco estresado esta semana.", "I'm feeling a bit stressed this week.", "Adjective", "Use 'estresada' for feminine."),
+        VocabWord("fel_04", "feelings", "Preocupado", "Worried", "preh-oh-koo-PAH-doh", "Estoy preocupado por ti, avísame.", "I'm worried about you, let me know.", "Adjective", "Use 'preocupada' for feminine."),
+        VocabWord("fel_05", "feelings", "Triste", "Sad", "TREES-teh", "¿Por qué estás triste? Aquí estoy.", "Why are you sad? I'm here for you.", "Adjective"),
+        VocabWord("fel_06", "feelings", "Enojado", "Upset / Angry", "eh-noh-HAH-doh", "¿Estás enojado conmigo?", "Are you upset with me?", "Adjective", "Use 'enojada' for feminine."),
+        VocabWord("fel_07", "feelings", "Nervioso", "Nervous", "nehr-BYOH-soh", "Estoy un poco nervioso por mañana.", "I'm a little nervous about tomorrow.", "Adjective", "Use 'nerviosa' for feminine."),
+        VocabWord("fel_08", "feelings", "Orgulloso", "Proud", "ohr-goo-YOH-soh", "Estoy muy orgulloso de ti.", "I'm very proud of you.", "Adjective", "Use 'orgullosa' for feminine."),
+        VocabWord("fel_09", "feelings", "Agradecido", "Grateful", "ah-grah-deh-SEE-doh", "Me siento muy agradecido contigo.", "I feel very grateful to have you.", "Adjective", "Use 'agradecida' for feminine."),
+        VocabWord("fel_10", "feelings", "De buen humor", "In a good mood", "deh bwehn oo-MOHR", "Hoy amanecí de muy buen humor.", "I woke up in a really good mood today.", "Phrase"),
+        VocabWord("fel_11", "feelings", "Sin ganas", "Not in the mood / Unmotivated", "seen GAH-nahs", "Hoy ando sin ganas de cocinar.", "Today I don't feel like cooking.", "Phrase"),
+        VocabWord("fel_12", "feelings", "Tengo sueño", "I'm sleepy", "TEHN-goh SWEH-nyoh", "Ya tengo mucho sueño, amor.", "I'm really sleepy now, love.", "Phrase"),
+        VocabWord("fel_13", "feelings", "Tengo hambre", "I'm hungry", "TEHN-goh AHM-breh", "Tengo hambre, ¿qué cenamos?", "I'm hungry, what should we have for dinner?", "Phrase"),
+        VocabWord("fel_14", "feelings", "Me duele la cabeza", "I have a headache", "meh DWEH-leh lah kah-BEH-sah", "Me duele la cabeza, voy a descansar.", "I have a headache, I'm going to rest.", "Phrase"),
+        VocabWord("fel_15", "feelings", "Me siento mejor", "I feel better", "meh SYEHN-toh meh-HOHR", "Ya dormí y me siento mucho mejor.", "I slept and I feel much better now.", "Phrase"),
+        VocabWord("fel_16", "feelings", "Aliviado", "Relieved", "ah-lee-BYAH-doh", "Qué aliviado me siento de escuchar eso.", "I feel so relieved to hear that.", "Adjective"),
+        VocabWord("fel_17", "feelings", "Aburrido", "Bored", "ah-boo-RREE-doh", "Estoy aburrido, ¿hacemos algo?", "I'm bored, should we do something?", "Adjective"),
+        VocabWord("fel_18", "feelings", "El ánimo", "Mood / Spirits", "ehl AH-nee-moh", "¡Ánimo! Mañana será mejor.", "Cheer up! Tomorrow will be better.", "Noun", "'¡Ánimo!' is a warm Mexican way to encourage someone."),
+
+        // Partner & Affection (Con mi pareja)
+        VocabWord("par_01", "partner", "Te extraño", "I miss you", "teh ehks-TRAH-nyoh", "Te extraño mucho hoy.", "I miss you a lot today.", "Phrase"),
+        VocabWord("par_02", "partner", "Te quiero mucho", "I love you / care about you deeply", "teh KYEH-roh MOO-choh", "Te quiero mucho, gracias por estar.", "I care about you so much, thanks for being here.", "Phrase", "Very warm daily phrase; 'te amo' is deeper romantic love."),
+        VocabWord("par_03", "partner", "Te amo", "I love you (romantic)", "teh AH-moh", "Te amo con todo mi corazón.", "I love you with all my heart.", "Phrase"),
+        VocabWord("par_04", "partner", "Mi amor / Mi vida", "My love / My life", "mee ah-MOHR / mee BEE-dah", "Descansa, mi amor.", "Sleep well, my love.", "Phrase", "Sweet, everyday pet names in Mexico."),
+        VocabWord("par_05", "partner", "Me alegro mucho", "I'm so glad / happy for you", "meh ah-LEH-groh MOO-choh", "¡Me alegro mucho por ti!", "I'm so happy for you!", "Phrase"),
+        VocabWord("par_06", "partner", "Aquí estoy para ti", "I'm here for you", "ah-KEE ehs-TOY PAH-rah tee", "Cuando me necesites, aquí estoy para ti.", "Whenever you need me, I'm here for you.", "Phrase"),
+        VocabWord("par_07", "partner", "Todo va a estar bien", "Everything's going to be okay", "TOH-doh bah ah ehs-TAHR byehn", "Tranquila, todo va a estar bien.", "Relax, everything's going to be okay.", "Phrase"),
+        VocabWord("par_08", "partner", "Un abrazo", "A hug", "oon ah-BRAH-soh", "Te mando un abrazo enorme.", "Sending you a huge hug.", "Noun"),
+        VocabWord("par_09", "partner", "Un beso", "A kiss", "oon BEH-soh", "Un beso antes de dormir.", "A kiss before bed.", "Noun"),
+        VocabWord("par_10", "partner", "Que descanses", "Rest well / Good night", "keh dehs-KAHN-sehs", "Buenas noches, que descanses.", "Good night, get good rest.", "Phrase", "The warmest Mexican way to say goodnight."),
+        VocabWord("par_11", "partner", "Cuídate", "Take care of yourself", "KWEE-dah-teh", "Cuídate mucho en el camino.", "Take good care on the way.", "Phrase"),
+        VocabWord("par_12", "partner", "Avísame cuando llegues", "Let me know when you arrive", "ah-BEE-sah-meh KWAHN-doh YEH-gehs", "Avísame cuando llegues a tu casa.", "Text me when you get home.", "Phrase"),
+        VocabWord("par_13", "partner", "Nos ponemos de acuerdo", "Let's figure out the plan", "nohs poh-NEH-mohs deh ah-KWEHR-doh", "Más tarde nos ponemos de acuerdo.", "We'll figure out the plan later.", "Phrase"),
+        VocabWord("par_14", "partner", "Perdóname", "Forgive me / I'm really sorry", "pehr-DOH-nah-meh", "Perdóname si te hablé mal.", "Forgive me if I sounded harsh.", "Phrase"),
+        VocabWord("par_15", "partner", "Tienes razón", "You're right", "TYEHN-ehs rrah-SOHN", "Sí, tienes razón, mejor descansamos.", "Yeah, you're right, better to rest.", "Phrase"),
+        VocabWord("par_16", "partner", "Qué lindo", "How sweet / lovely", "keh LEEN-doh", "Qué lindo detalle, muchas gracias.", "What a sweet gesture, thank you so much.", "Phrase", "Use 'qué linda' for feminine nouns/people."),
+        VocabWord("par_17", "partner", "Me encanta estar contigo", "I love being with you", "meh ehn-KAHN-tah ehs-TAHR kohn-TEE-goh", "De verdad me encanta estar contigo.", "I genuinely love being with you.", "Phrase"),
+        VocabWord("par_18", "partner", "Te marco al rato", "I'll call you later", "teh MAHR-koh ahl RRAH-toh", "Ahorita entro a junta, te marco al rato.", "I'm hopping into a meeting, I'll call you later.", "Phrase", "In Mexico 'marcar' is the everyday word for calling someone."),
+
         // Essentials & Greetings
         VocabWord("ess_01", "essentials", "¿Cómo estás?", "How are you?", "KOH-moh ehs-TAHS", "Hola, ¿cómo estás hoy?", "Hi, how are you today?", "Phrase"),
         VocabWord("ess_02", "essentials", "Buenos días", "Good morning", "BWEH-nohs DEE-ahs", "Buenos días, ¿un café?", "Good morning, a coffee?", "Phrase"),
@@ -260,8 +354,13 @@ object VocabularyData {
         VocabWord("mex_18", "mexican_expressions", "La lana", "Money (slang)", "lah LAH-nah", "No traigo mucha lana hoy.", "I don't have much cash on me today.", "Noun", "Casual Mexican slang for money."),
     )
 
-    fun wordsForCategory(categoryId: String): List<VocabWord> =
-        words.filter { it.categoryId == categoryId }
+    fun allWords(customWords: List<VocabWord> = emptyList()): List<VocabWord> =
+        customWords + words
+
+    fun wordsForCategory(
+        categoryId: String,
+        customWords: List<VocabWord> = emptyList(),
+    ): List<VocabWord> = allWords(customWords).filter { it.categoryId == categoryId }
 
     fun categoryById(categoryId: String): Category? =
         categories.firstOrNull { it.id == categoryId }
