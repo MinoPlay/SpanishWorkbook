@@ -22,6 +22,10 @@ An offline-first Android app built with **Kotlin** and **Jetpack Compose** for p
 - **Searchable category word lists:** Browse every word, listen to pronunciation, and manually toggle mastery.
 - **Local progress tracking:** Mastered words, total reviews, and daily streak persist on-device via `SharedPreferences`.
 
+## Download APK
+
+Every push to `main` touching app or Gradle files runs unit tests, builds a consistently signed release APK (`1.0.<run_number>`), and publishes it to [GitHub Releases](https://github.com/MinoPlay/SpanishWorkbook/releases/latest) as **`SpanishWorkbook.apk`** — so new versions install directly over older ones without losing saved progress.
+
 ## Requirements
 
 - JDK 17 or 21 (on macOS with Homebrew: `openjdk@21`)
